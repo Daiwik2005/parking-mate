@@ -1,0 +1,64 @@
+
+
+
+
+ {% extends 'layout1.html' %}
+
+{% block title %}
+    Admin Dashboard
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1>Admin Dashboard</h1>
+    <p>Welcome, <strong>{{ user.username }}</strong>!</p>
+    <div class="row">
+        {% for lot in parking_lots %}
+        <div class="col-md-4">
+            <div class="card border-primary mb-3">
+                <div class="card-body">
+                    <p> {{lot.Lot_name}}</p>
+                    <div>
+                    <strong>{{ lot.name }}</strong>
+
+                    <a href="{{url_for('edit_lot' ,lot_id=lot.Lot_id)}}" class="text-info">Edit</a>
+                    <a href="{{url_for('delete_lot',lot_id=lot.Lot_id)}}" class="text-danger">Delete</a>
+                    </div>
+
+                    <p>(Occupied: {{ lot.occupied }}/{{ lot.Lot_capacity }})</p>
+                    <div class="d-flex flex-wrap" style="gap:5px;">
+                        {% for slot in lot.slots %}
+                            {% if slot.is_occupied %}
+                                <div class="p-2 bg-danger text-white rounded">O</div>
+                            {% else %}
+                                <div class="p-2 bg-success text-white rounded">A</div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    </div>
+   
+
+     <div class="mt-4">
+        <h2>Admin Actions</h2>
+         <ul>
+        </ul> 
+    </div> 
+
+    <div>
+        <a href="{{url_for('create_slot')}}" class ="btn btn-outline-info">Create Parking Slots
+        </a>
+    </div>
+    <div class="mt-5">
+     <a href="{{url_for('logout')}}" class="btn btn-outline-danger">Logout</a>
+    </div>
+
+{% endblock %}
+
+
+
+

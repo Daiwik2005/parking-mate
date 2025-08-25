@@ -1,0 +1,32 @@
+{% extends 'layout2.html' %}
+{% block title %}View/Delete Parking Spot{% endblock %}
+
+{% block content %}
+<h2>Parking Spot Details</h2>
+<table class="table">
+    <tr>
+        <th>ID</th>
+        <td>{{ spot.id }}</td>
+    </tr>
+    <tr>
+        <th>Status</th>
+        <td>
+            {% if spot.status == 'O' %}
+                Occupied
+            {% else %}
+                Available
+            {% endif %}
+        </td>
+    </tr>
+    <tr>
+        <th>Lot</th>
+        <td>{{ spot.lot.Lot_name }}</td>
+    </tr>
+</table>
+
+<form method="POST" action="{{ url_for('delete_spot', spot_id=spot.id) }}" 
+      onsubmit="return confirm('Are you sure you want to delete this spot?');">
+    <button type="submit" class="btn btn-danger">Delete</button>
+    <a href="{{ url_for('list_parking_lots') }}" class="btn btn-secondary">Close</a>
+</form>
+{% endblock %}

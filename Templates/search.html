@@ -1,0 +1,106 @@
+{% extends 'layout1.html' %}
+{% block title %}
+Search Results
+{% endblock %}
+
+{% block content %}
+<div>
+    <h1>Search</h1>
+    <form action="{{ url_for('se') }}" method="get" class="mb-4">
+        <input type="text" name="q" placeholder="Search..." class="form-control d-inline w-auto">
+        <select name="search_by" class="form-select d-inline w-auto">
+            <option value="lot">Parking Lot</option>
+            <option value="user">User</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+</div>
+
+<div class="container mt-5">
+    {% if results %}
+        
+        {% if search_type == "lot" %}
+            <div class="row">
+                {% for lot in results %}
+                <div class="col-md-6">
+                    <div class="card border-primary mb-4 p-3">
+                        <strong>{{ lot.Lot_name }}</strong>
+                        <div>
+                            <a href="{{ url_for('edit_lot', lot_id=lot.Lot_id) }}" class="text-info">Edit</a> |
+                            <a href="{{ url_for('delete_lot', lot_id=lot.Lot_id) }}" class="text-danger">Delete</a>
+                        </div>
+                        <p>(Occupied: {{ lot.occupied_count }}/{{ lot.Lot_capacity }})</p>
+
+                        <div class="spot-grid mt-2">
+                            {% for slot in lot.spots_list %}
+                                {% if slot.is_occupied %}
+                                    <div class="spot occupied">O</div>
+                                {% else %}
+                                    <div class="spot available">A</div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <div>
+                            <a href="{{url_for('booking_form',lotid=lot.Lot_id)}}" class="btn btn-outline-info mt-3">Book now</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+        {% elif search_type == "user" %}
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>User ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in results %}
+                    <tr>
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>{{ "Admin" if user.is_admin else "User" }}</td>
+                        <td>
+                            <a href="{{ url_for('delete_user', userid=user.id) }}" class="text-danger">Delete</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% endif %}
+
+    {% else %}
+        <p class="text-muted">No results found</p>
+    {% endif %}
+</div>
+
+<style>
+.spot-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 30px);
+    gap: 5px;
+}
+.spot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+    color: white;
+}
+.available {
+    background-color: green;
+}
+.occupied {
+    background-color: red;
+}
+</style>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'layout2.html' %}
+
+{% block title %}
+UserDashboard
+{% endblock %}
+
+{% block content %}
+<div>
+    <h1>Search</h1>
+    <form action="{{ url_for('se') }}" method="get" class="mb-4">
+        <input type="text" name="q" placeholder="Search..." class="form-control d-inline w-auto">
+        <select name="search_by" class="form-select d-inline w-auto">
+            <option value="lot">Parking Lot</option>
+        </select>
+        <button type="submit" class="btn btn-primary">Search</button>
+    </form>
+</div>
+
+
+
+<h2>Recent parking History</h2>
+
+
+
+
+
+{% endblock %}

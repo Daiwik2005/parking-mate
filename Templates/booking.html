@@ -1,0 +1,29 @@
+{% extends "layout1.html" %}
+{% block content %}
+<h2>Book Parking Spot</h2>
+
+<p><strong>Lot:</strong> {{ lot_name }}</p>
+<p><strong>Price per hour:</strong> ₹{{ lot_price }}</p>
+
+<form action="{{ url_for('book_spot_in_lot', lot_id=lot_id) }}" method="POST">
+    <div class="mb-3">
+        <label>Vehicle Number</label>
+        <input type="text" name="vehicle_number" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Start Time (hour in 24hr format)</label>
+        <input type="number" name="start_time" class="form-control" min="0" max="23" required>
+    </div>
+
+    <div class="mb-3">
+        <label>End Time (hour in 24hr format)</label>
+        <input type="number" name="end_time" class="form-control" min="0" max="23" required>
+    </div>
+
+    <button type="submit" class="btn btn-success">Book!</button>
+</form>
+
+{% endblock %}
+
+
